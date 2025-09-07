@@ -6,7 +6,12 @@ not a shared lib
 */
 
 //for printing
-import "fmt"
+import (
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+)
 
 // takes unsorted list to sort
 // insertion sort alg since slices are small
@@ -82,6 +87,39 @@ without these components go cannot make exec
 
 func main() {
 
+	data, err := os.ReadFile("input.txt")
+	if err != nil {
+		panic(err)
+	}
+	//initializing lists with given values
+	//and a list that will hold differences
+	var leftList []int
+	var rightList []int
+	//diffList := []int{}
+
+	lines := strings.Split(strings.TrimSpace(string(data)), "\n")
+
+	for _, line := range lines {
+
+		parts := strings.Fields(line)
+
+		num1, err := strconv.Atoi(parts[0])
+		if err != nil {
+			panic(err)
+		}
+		leftList = append(leftList, num1)
+
+		num2, err := strconv.Atoi(parts[1])
+		if err != nil {
+			panic(err)
+		}
+		rightList = append(rightList, num2)
+
+	}
+
+	fmt.Println(leftList)
+	fmt.Println(rightList)
+
 	/*
 		lists or in go they call them slices
 		have diff properties than the standard array
@@ -94,15 +132,9 @@ func main() {
 
 	*/
 
-	//initializing lists with given values
-	//and a list that will hold differences
-	leftList := []int{3, 4, 2, 1, 3, 3}
-	rightList := []int{4, 3, 5, 3, 9, 3}
-	diffList := []int{}
-
 	//sorting the lists
-	insertionSort(leftList)
-	insertionSort(rightList)
+	//insertionSort(leftList)
+	//insertionSort(rightList)
 
 	/*using &
 	slices are reference types, that means that they have
@@ -116,9 +148,9 @@ func main() {
 	*/
 
 	//assigning diffList with differences
-	differences(leftList, rightList, &diffList)
+	//differences(leftList, rightList, &diffList)
 
 	//printing sum
-	fmt.Println(sum(diffList))
+	//fmt.Println(sum(diffList))
 
 }

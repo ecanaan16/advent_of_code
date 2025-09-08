@@ -19,6 +19,8 @@ import (
 	"strings"
 )
 
+// converts and returns the data from either the left
+// or right into an int
 func asciiToInt(selectedParts string) int {
 	num, err := strconv.Atoi(selectedParts)
 	if err != nil {
@@ -126,6 +128,13 @@ func sum(finalList []int) int {
 		sum += num
 	}
 	return sum
+}
+
+func searching(num int, right []int){
+	var i int = length(right)/2;
+	while (true){
+		break;
+	}
 }
 
 /*

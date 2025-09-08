@@ -5,13 +5,58 @@ tells compiler that file is part of executable program
 not a shared lib
 */
 
-//for printing
+/*
+fmt for printing
+os for file reading
+strconv to convert string to int
+strings
+*/
+
 import (
 	"fmt"
 	"os"
 	"strconv"
 	"strings"
 )
+
+func asciiToInt(selectedParts string) int {
+	num, err := strconv.Atoi(selectedParts)
+	if err != nil {
+
+		//panic automatically ends code with an error
+		//panic(err)
+
+		fmt.Fprint(os.Stderr, "Error reading input.txt", err)
+		os.Exit(1)
+	}
+	return num
+
+}
+
+// takes the input file from AoC and seperates the data
+// into the one slice with the all the left side data
+// and another slice with all the right side data
+func fileInterp(input_file []byte, left *[]int, right *[]int) {
+
+	//first converts byte data into a string
+	//trimspace removes trailing whitespace
+	//split splits teh string into a slice of strings with the \n
+	lines := strings.Split(strings.TrimSpace(string(input_file)), "\n")
+
+	for _, line := range lines {
+
+		//fields splkts a string into a slice of substring whenever there is a whitespace
+		parts := strings.Fields(line)
+
+		num1 := asciiToInt(parts[0])
+		*left = append(*left, num1)
+
+		num2 := asciiToInt(parts[1])
+		*right = append(*right, num2)
+
+	}
+
+}
 
 // takes unsorted list to sort
 // insertion sort alg since slices are small
@@ -95,30 +140,9 @@ func main() {
 	//and a list that will hold differences
 	var leftList []int
 	var rightList []int
-	//diffList := []int{}
+	diffList := []int{}
 
-	lines := strings.Split(strings.TrimSpace(string(data)), "\n")
-
-	for _, line := range lines {
-
-		parts := strings.Fields(line)
-
-		num1, err := strconv.Atoi(parts[0])
-		if err != nil {
-			panic(err)
-		}
-		leftList = append(leftList, num1)
-
-		num2, err := strconv.Atoi(parts[1])
-		if err != nil {
-			panic(err)
-		}
-		rightList = append(rightList, num2)
-
-	}
-
-	fmt.Println(leftList)
-	fmt.Println(rightList)
+	fileInterp(data, &leftList, &rightList)
 
 	/*
 		lists or in go they call them slices
@@ -133,8 +157,8 @@ func main() {
 	*/
 
 	//sorting the lists
-	//insertionSort(leftList)
-	//insertionSort(rightList)
+	insertionSort(leftList)
+	insertionSort(rightList)
 
 	/*using &
 	slices are reference types, that means that they have
@@ -148,9 +172,9 @@ func main() {
 	*/
 
 	//assigning diffList with differences
-	//differences(leftList, rightList, &diffList)
+	differences(leftList, rightList, &diffList)
 
 	//printing sum
-	//fmt.Println(sum(diffList))
+	fmt.Println(sum(diffList))
 
 }

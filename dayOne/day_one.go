@@ -9,7 +9,7 @@ not a shared lib
 fmt for printing
 os for file reading
 strconv to convert string to int
-strings
+strings to manipulate strings
 */
 
 import (
@@ -25,12 +25,16 @@ func asciiToInt(selectedParts string) int {
 
 		//panic automatically ends code with an error
 		//panic(err)
+		//or gracefully end program
+		//stderr is the special writer that represents the programs standard error
+		//stream or where errors are printed
+		//Fprint lets you choose a custom writer like stderr
+		fmt.Fprint(os.Stderr, "Error converting string to int", err)
 
-		fmt.Fprint(os.Stderr, "Error reading input.txt", err)
+		//end program
 		os.Exit(1)
 	}
 	return num
-
 }
 
 // takes the input file from AoC and seperates the data
@@ -134,7 +138,9 @@ func main() {
 
 	data, err := os.ReadFile("input.txt")
 	if err != nil {
-		panic(err)
+
+		fmt.Fprint(os.Stderr, "Error reading input.txt", err)
+		os.Exit(1)
 	}
 	//initializing lists with given values
 	//and a list that will hold differences

@@ -3,10 +3,11 @@ package main
 import (
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 )
 
-func increase(checkReport []int) bool {
+func increase(checkReport []interface{}) bool {
 	for i := 0; i < len(checkReport)-1; i++ {
 		diff := checkReport[i+1] - checkReport[i]
 		if diff <= 1 || diff >= 3 {
@@ -26,7 +27,7 @@ func decrease(checkReport []int) bool {
 	return true
 }
 
-func check_safety(report []int) bool {
+func checkSafety(report []interface{}) bool {
 
 	if report[0] > report[1] {
 		increase(report)
@@ -48,11 +49,12 @@ func main() {
 	}
 
 	lines := strings.Split(strings.TrimSpace(string(input_file)), "\n")
-
+	count := 0
 	for _, line := range lines {
 
 		parts := strings.Fields(line)
-		fmt.Print(parts)
+		checkSafety(strconv.Atoi(parts))
+
 	}
 
 }

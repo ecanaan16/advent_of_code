@@ -130,10 +130,23 @@ func sum(finalList []int) int {
 	return sum
 }
 
+func recursion(num int, right []int) int{
+	for true {
+		
+		var i int = length(right)/2;
+		if num < right[i]{
+			i = recursion(num, right[:i]);
+		} else if num > right[i]{
+			i = searching(num, right[i:])
+		} else {
+			return i
+		}
+		break;
+}
+
 func searching(num int, right []int){
 	var i int = length(right)/2;
-	while (true){
-		break;
+	
 	}
 }
 

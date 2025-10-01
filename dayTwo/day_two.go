@@ -53,8 +53,12 @@ func main() {
 	for _, line := range lines {
 
 		parts := strings.Fields(line)
-		checkSafety(strconv.Atoi(parts))
+		for _, nums := range parts{
+			broken_down = strings.Fields(nums)
+		}
+		
 
 	}
-
 }
+
+
